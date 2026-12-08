@@ -6,7 +6,7 @@ This spec turns `docs/intent.md` into requirements and a design that can be buil
 - Section 2 says how it is built and how it looks.
 - Section 3 maps each success criterion in the intent to the requirements and tests that cover it.
 
-The look follows the brand skill (`.claude/skills/brand/`), which takes priority over general design guidance. The three mockups in `docs/mockups/` will try different layouts and styles within it, and the chosen one is recorded at the end of this file.
+The look follows the brand skill (`.claude/skills/brand/`), which takes priority over general design guidance. Of the three mockups in `docs/mockups/`, B: Scoreboard was chosen; the choice and the reasons are at the end of this file.
 
 ## Concerns
 
@@ -463,19 +463,20 @@ The browser tab's title names the screen, such as "Deals · Accountable" or "Har
 
 ### 2.8 Screens
 
-**App shell.** A sidebar on the left, about 232 px wide, holds the Accountable wordmark and the five sections with icons, in the intent's order: Dashboard, Organizations, Contacts, Deals, Pipeline. The current section is marked with a Sea Green tint. The main area sits on the page background with up to 1,440 px of content and 32 px of space around it. Each screen starts with its title and, on the right, its main action, such as "Add deal". There is no bar or line across the top of the page.
+The screens follow the chosen mockup, B: Scoreboard (`docs/mockups/b-scoreboard.html`).
 
-**Dashboard.** A starting layout, which the mockups will vary:
+**App shell.** A Midnight rail down the left, 96 px wide, with the Accountable mark at the top and the five sections below it in the intent's order: Dashboard, Organizations, Contacts, Deals, Pipeline. Each section is an icon with a short label under it, in `on-dark-muted`. The current section has a Sea Green icon, a white label and a faint Sea Green background. The main area sits on the page background with 36 px of space around it. Each screen starts with its title and, on the right, its main action, such as "Add deal". There is no bar or line across the top of the page.
 
-1. The title "Dashboard" and a short accent line in Instrument Serif with today's date, such as "Tuesday, December 8".
-2. Four tiles:
-   - **This month**: revenue won against the target, as a figure and a progress bar, with "$18,500 to go · 24 days left" or "Target beaten by $12,000". An "Edit target" button opens a small form to change the target.
-   - **Deals won this month**: the count, and their total.
-   - **Open pipeline**: the total value of open deals, and how many there are.
-   - **Expected revenue**: the open deals' value times their probability.
-3. **Revenue won by month**, a line chart across two-thirds of the width: 12 months, with the target as a labelled dashed line, and each month's point filled when it met the target and hollow when it didn't. Beside it, **Pipeline by stage**: a bar for each open stage in its color, with its count, value and expected revenue.
-4. **Deals won and lost by month**, a bar chart, and the **Sales funnel**: a narrowing bar for each step from New to Won, with the number of deals, the value and the share of New's value that reached it, and Lost shown to one side.
-5. **Follow-ups**, in the three groups of DSH-7, each with its count. Each row has a checkbox to mark it done (with Undo in the message that follows), the type icon, the description cut to one line, the contact or deal, and the due date: "3 days overdue", "Due today" or "Due Fri, Dec 11". Beside it, **Recent activity**: the last 10 entries, each with its icon, its text, its record and how long ago it happened.
+**Dashboard.** From the top:
+
+1. The title "Dashboard" and a short accent line in Instrument Serif with today's date, such as "Wednesday, December 9".
+2. **The scoreboard**: one Midnight panel across the full width, the dashboard's one bold element.
+   - On the left, "Revenue won in December": a ring showing progress toward the target, with the percentage in its middle; the revenue won so far with "USD"; "of the $60,000 monthly target"; two small figures, "Still to go" and "Days left" ("Target beaten by" and the amount once it's passed); and an "Edit target" button that opens a small form to change the target.
+   - On the right, **Revenue won by month**: a line chart of the 12 months, with the target as a labelled dashed line. A month's point is filled when it met the target and hollow when it didn't. The current month's point is joined by a dotted line and labelled with its figure and "so far".
+3. Three figure panels: **Deals won this month** (the count, and what they're worth), **Open pipeline** (the total value of open deals in USD, and how many there are) and **Expected revenue** (in USD, and its share of the open value).
+4. **Open pipeline by stage**, across the full width: one bar split into the four open stages in proportion to their value, with a thinner bar under it showing the expected revenue on the same scale. Under the bars, each stage's name, number of deals, value and expected revenue.
+5. **Deals won and lost by month**, a bar chart, beside the **Sales funnel**: a bar for each step from New to Won, centred so they narrow like a funnel, with the number of deals, the value and the share of New's value that reached it. Lost is shown under it, with its number and value.
+6. **Follow-ups**, across seven-twelfths of the width, in the three groups of DSH-7, each with its count. Each row has a checkbox to mark it done (with Undo in the message that follows), the type icon, the description cut to one line, the contact or deal with its organization, and the due date: "3 days overdue", "Due today" or "Thu, Dec 10". Beside it, **Recent activity**: the last 10 entries, each with its icon, its text, its record and how long ago it happened.
 
 Every chart has a tooltip with its exact figures, and its axes and labels say what's measured, so reading it doesn't rely on color.
 
@@ -489,7 +490,13 @@ Every chart has a tooltip with its exact figures, and its axes and labels say wh
 
 **Timeline.** At the top, a form to log an activity: Note, Call or Email as a three-way switch, the description, "When" (now unless changed) and an optional follow-up date. Below, the entries, newest first, under day headings ("Today", "Yesterday", "Thursday, December 3"). An activity shows its type icon, description, time, and its follow-up date with a Done checkbox if it has one; its Edit and Delete appear on hover and on keyboard focus. A stage-change entry shows "Moved from Proposal to Negotiation" in a quieter style, with no controls. Entries from a deal show the deal's name as a link.
 
-**Pipeline.** The header shows "21 open deals · $1,032,000 USD · Expected $391,250 USD" and an "Add deal" button. Six columns fill the width, each at least 220 px; on a narrow screen the board scrolls sideways. Each column has the stage's color dot, its name, its count, total value and expected revenue, and a "+" button. The Won and Lost columns say "Closed in the last 30 days". Each column scrolls on its own, so the board fits the window. A card shows the deal's name (two lines at most), organization, value, probability, close date, and the main contact's initials. While a card is dragged, it lifts and the gap where it will land opens in the column. After a move to Won or Lost, a message says "Moved to Won. Close date set to today, Dec 8."
+**Pipeline.** The header has three small figure panels, "Open deals 21", "Open value (USD) $1,032,000" and "Expected revenue (USD) $468,075", and an "Add deal" button. Six columns fill the width, each at least 200 px; on a narrow screen the board scrolls sideways.
+
+- **Column headers** are rounded panels in the stage's tint: Midnight with white text for Won and Sea Mist for Lost. Each has the stage's name, its count, a "+" button, its total value, and its expected revenue. Open stages also have a thin bar showing the column's share of the open value. The Won and Lost headers say "Closed in the last 30 days".
+- **Cards** are white, under the header on the page background. Each shows the organization (small and muted), the deal's name (two lines at most), its value, its probability in a small chip in the stage's tint, the main contact's initials, and the close date with a calendar icon. A late card adds the "Late" label and shows its date in the alert color.
+- **Columns** scroll on their own, so the board fits the window.
+- **While a card is dragged**, it lifts with a slight tilt and a deeper shadow. Its old place stays as a faded copy, and the place where it will land shows as a dashed gap labelled "Drop here". The dashed edge marks the drop point only; panels and cards stay without outlines.
+- **After a move to Won or Lost**, a message says "Moved to Won. Close date set to today, Dec 9."
 
 **Forms.** In dialogs, with every field labelled, required ones marked, and the message under the field:
 
@@ -518,7 +525,7 @@ Counts of zero leave their sentence out.
 |---|---|---|
 | `page` | `#F0F4F5` | Page background |
 | `panel` | `#FFFFFF` | Panels, cards, dialogs |
-| `ink` | `#073B4C` Midnight | Text; the Won stage; Won bars |
+| `ink` | `#073B4C` Midnight | Text; the Won stage; Won bars; the rail and the scoreboard's background |
 | `ink-muted` | `#4A6B77` | Secondary text, labels, chart axes (5.2:1 on the page background) |
 | `line` | `#DDE6E9` | Dividers between table rows, chart grid lines |
 | `sea-green` | `#06D6A0` | Primary buttons (Midnight text), the New stage, the revenue chart |
@@ -531,9 +538,15 @@ Counts of zero leave their sentence out.
 | `cerulean-strong` | `#0B6E8F` | Links and small Cerulean text |
 | `raspberry` | `#EF476F` | Alerts: late deals, overdue follow-ups |
 | `raspberry-strong` | `#D12A57` | The "Late" label and Delete buttons (white text), small alert text |
-| `sea-mist` | `#CDD8DB` | The Lost stage, Lost bars |
+| `sea-mist` | `#CDD8DB` | The Lost stage; text on Midnight |
+| `on-dark-muted` | `#A9BFC6` | Secondary text on Midnight: the rail's labels, the scoreboard's labels and chart axes (6.2:1) |
+| `dark-grid` | `#22566A` | Grid lines on the scoreboard's chart |
+| `coral-chart` | `#EE7752` | Proposal in charts: a little deeper than Coral, so it can be told apart from Marigold |
+| `lost-chart` | `#A9BCC2` | Lost in charts: a darker Sea Mist that shows up on white |
 
-Each brand color also has a light tint, about 12% of the color on white, for badge and highlight backgrounds, with the strong shade as the text on it. Every pairing of text and background meets 4.5:1.
+Each brand color also has a light tint, about 15% of the color on white, for badge, chip and column-header backgrounds, with the strong shade as the text on it. Every pairing of text and background meets 4.5:1.
+
+**Midnight surfaces.** The rail and the scoreboard have Midnight backgrounds in an otherwise light app, with white and Sea Mist text, as the brand gives for dark backgrounds. The Won column's header is Midnight too. Nothing else is dark.
 
 **Stages and statuses**
 
@@ -558,16 +571,21 @@ Each brand color also has a light tint, about 12% of the color on white, for bad
 | Panel title | Instrument Sans | 16 px, semibold |
 | Body text, table cells | Instrument Sans | 14 px, regular |
 | Labels, column headings | Instrument Sans | 12 px, semibold, muted |
+| Scoreboard figure | JetBrains Mono | 36 px, semibold, tabular figures |
 | Dashboard figures | JetBrains Mono | 30 px, semibold, tabular figures |
 | Money, counts, percentages, dates in tables and on cards | JetBrains Mono | 13 px, medium |
 
 Instrument Serif is used only for the dashboard's accent line.
 
-**Shape and depth.** Panels have 16 px corners, cards 12 px, buttons and inputs 10 px, badges fully round. Panels and cards have no outline; they stand off the page with a soft shadow (`0 1px 2px rgba(7, 59, 76, 0.04), 0 4px 16px rgba(7, 59, 76, 0.06)`). Inputs are filled with the page color instead of outlined. A dragged card has a deeper shadow.
+**Shape and depth.** The scoreboard has 24 px corners, panels 16 px, column headers 14 px, cards 12 px, buttons and inputs 10 px, badges fully round. Panels and cards have no outline; they stand off the page with a soft shadow (`0 1px 2px rgba(7, 59, 76, 0.04), 0 4px 16px rgba(7, 59, 76, 0.06)`). Inputs are filled with the page color instead of outlined. A dragged card has a deeper shadow.
 
 **What the brand rules out.** No outlines on panels or cards. No border on one edge of a panel or card, so a card's stage or lateness is never shown as a colored stripe down its side: it's shown with a dot or a label. No line across the top of the page or under the screen title. One gradient only: a faint Sea Green fill under the revenue line.
 
-**Charts.** Bars and areas use the brand colors as fills. Lines use the strong shades at 2.5 px so they stand out on white. The target line is Midnight, dashed, labelled "Target $60,000". Grid lines are `line`, horizontal only. Tooltips are white panels with the shadow.
+**Charts.** Bars and areas use the stage colors as fills, with `coral-chart` for Proposal and `lost-chart` for Lost. Every stage in a chart is labelled by name, so no stage relies on its color alone. Segments of the same bar have a 3 px gap between them. Bars are rounded only at their data end.
+
+- **On the scoreboard**, the revenue line is Sea Green at 2.5 px on Midnight (6.4:1), the target is a dashed Sea Mist line labelled "Target $60k", and the axes are `on-dark-muted` with `dark-grid` grid lines.
+- **On white panels**, lines use the strong shades at 2.5 px so they stand out, and grid lines are `line`.
+- **Everywhere**, grid lines are horizontal only, and tooltips are white panels with the shadow.
 
 **Motion.** Hovers and dialogs take 150 to 200 ms. Cards settle into place when dropped. Figures change straight away, never held back by an animation. With "reduce motion" set on the computer, movement is cut to fades.
 
@@ -581,7 +599,7 @@ Instrument Serif is used only for the dashboard's accent line.
 - **Percentages**: `75%`.
 - **Dates**: `Dec 8` in the current year and `Jan 15, 2027` otherwise; times as `2:30 PM`. Recent activity uses "5 min ago", "2 hours ago", "Yesterday", then the date.
 - **Labels** are short and in sentence case: "Add deal", "Log activity", "Mark done", "Edit target", "Save", "Cancel". Stage and status names are capitalized: New, Negotiation, Lead, Customer.
-- **Messages** are plain and short, with no exclamation marks: "Deal added.", "Changes saved.", "Contact deleted.", "Moved to Won. Close date set to today, Dec 8."
+- **Messages** are plain and short, with no exclamation marks: "Deal added.", "Changes saved.", "Contact deleted.", "Moved to Won. Close date set to today, Dec 9."
 - **Empty states** say what's missing and offer the action: "No contacts at this organization yet." with "Add contact".
 
 ### 2.11 Speed
@@ -663,4 +681,8 @@ Instrument Serif is used only for the dashboard's accent line.
 
 ## Chosen mockup
 
-Not chosen yet. The three mockups will be in `docs/mockups/`.
+**Mockup B: Scoreboard**, chosen on December 9, 2026: `docs/mockups/b-scoreboard.html`, with its screenshot `docs/mockups/b-scoreboard.png`. The other two mockups, A: Work first and C: Open canvas, are kept in `docs/mockups/` for reference.
+
+**Why.** The board's look: each column's header is a panel in its stage's tint showing the column's share of the open value, and dragging a card shows clearly where it will land.
+
+**What it changed in this spec.** Section 2.8 now describes B's app shell, dashboard and pipeline. Section 2.9 adds the Midnight surfaces (the rail, the scoreboard and the Won column's header), the colors used on them, and the two chart shades (`coral-chart`, `lost-chart`). The build is checked against B's screenshot at Test.

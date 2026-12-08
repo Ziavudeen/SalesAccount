@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A: Work first · Accountable</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+  #dash { min-height: 900px; }
+  #pipe { height: 900px; }
+
+  /* Sidebar: a white panel floating on the page */
+  .side { margin: 16px 0 16px 16px; background: var(--panel); border-radius: 20px; padding: 20px 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 2px 10px; }
+  .word { font-weight: 700; font-size: 19px; letter-spacing: -0.015em; }
+  .side nav { display: flex; flex-direction: column; gap: 4px; }
+  .side nav a { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 12px; border-radius: 10px; color: var(--ink-muted); font-weight: 500; font-size: 15px; }
+  .side nav a.on { background: var(--sea-green-tint); color: var(--ink); font-weight: 600; }
+  .side nav a.on .i { color: var(--sea-green-strong); }
+
+  .main { padding: 28px 32px 40px; min-width: 0; }
+  .head { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+  .head h2 { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.015em; }
+  .date { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 28px; color: var(--ink-muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .s4 { grid-column: span 4; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+  .panel { background: var(--panel); border-radius: 16px; box-shadow: var(--shadow); padding: 22px 24px 24px; min-width: 0; }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+  .panel h3 { font-size: 16px; font-weight: 600; line-height: 22px; }
+  .sub { color: var(--ink-muted); font-size: 13px; margin-top: 2px; }
+  .unit { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0; }
+
+  /* Follow-ups */
+  .fu-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .fu-group h4 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .count { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; display: inline-grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 600; }
+  .count.overdue { background: var(--raspberry-strong); color: #fff; }
+  .count.today { background: var(--marigold-tint); color: var(--marigold-strong); }
+  .count.upcoming { background: var(--page); color: var(--ink-muted); }
+  .fu { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border-radius: 12px; background: #F5F8F9; }
+  .fu + .fu { margin-top: 8px; }
+  .check { width: 20px; height: 20px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px #8FA6AE; margin-top: 1px; }
+  .fu-text { font-weight: 500; line-height: 20px; }
+  .fu-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
+  .fu-meta .i { flex: none; }
+  .rec { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .due { font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .due.overdue { color: var(--raspberry-strong); font-weight: 600; }
+  .due.today { color: var(--marigold-strong); font-weight: 600; }
+
+  /* This month */
+  .big { font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; }
+  .of { color: var(--ink-muted); margin-top: 8px; font-size: 15px; }
+  .meter { height: 12px; border-radius: 6px; background: var(--sea-green-tint); margin-top: 22px; }
+  .meter span { display: block; height: 100%; border-radius: 6px; background: var(--sea-green); }
+  .meter-foot { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; }
+  .meter-foot b { font-weight: 600; }
+  .mini { margin-top: 26px; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: none; }
+  .mini dt { font-size: 13px; color: var(--ink-muted); }
+  .mini dd { font-size: 22px; font-weight: 600; margin-top: 2px; }
+
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-muted); flex-wrap: wrap; justify-content: flex-end; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+  .sw-line { width: 18px; height: 3px; border-radius: 2px; background: var(--sea-green-strong); }
+  .sw-dash { width: 18px; height: 0; border-top: 2px dashed var(--ink); }
+  .sw-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sea-green-strong); }
+  .sw-dot.miss { background: #fff; box-shadow: inset 0 0 0 2px var(--sea-green-strong); }
+
+  /* Open pipeline by stage */
+  .pfigs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .lab { font-size: 13px; color: var(--ink-muted); }
+  .fig { font-size: 20px; font-weight: 600; margin-top: 2px; letter-spacing: -0.01em; white-space: nowrap; }
+  .stage-bars li + li { margin-top: 14px; }
+  .sb-top { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .sb-top .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .sb-name { font-weight: 600; }
+  .sb-count { color: var(--ink-muted); font-size: 12px; }
+  .sb-val { margin-left: auto; font-weight: 600; font-size: 13px; }
+  .sb-track { position: relative; height: 12px; margin-top: 6px; }
+  .sb-track span { position: absolute; left: 0; top: 0; height: 100%; border-radius: 0 4px 4px 0; }
+  .sb-exp { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+  .key { display: flex; gap: 14px; font-size: 12px; color: var(--ink-muted); margin-top: 18px; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Funnel */
+  .fn li + li { margin-top: 12px; }
+  .fn-top { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+  .fn-top b { font-weight: 600; }
+  .fn-top .n { font-size: 12px; color: var(--ink-muted); }
+  .fn-top .v { margin-left: auto; font-size: 13px; font-weight: 600; }
+  .fn-bar { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .fn-bar span { height: 12px; border-radius: 0 4px 4px 0; }
+  .fn-bar em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+  .fn-lost { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding-top: 14px; font-size: 14px; color: var(--ink-muted); }
+  .fn-lost .v { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink); }
+
+  /* Recent activity */
+  .recent { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 48px; }
+  .ra { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; padding: 9px 0; align-items: start; }
+  .ra-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+  .ra-ic.call { background: var(--sea-green-tint); color: var(--sea-green-strong); }
+  .ra-ic.email { background: var(--cerulean-tint); color: var(--cerulean-strong); }
+  .ra-ic.note { background: var(--marigold-tint); color: var(--marigold-strong); }
+  .ra-ic.stage { background: var(--page); color: var(--ink); }
+  .ra-text { line-height: 20px; }
+  .ra-meta { font-size: 13px; color: var(--ink-muted); margin-top: 1px; }
+  .ra-when { font-size: 12px; color: var(--ink-muted); white-space: nowrap; padding-top: 2px; }
+
+  /* Pipeline */
+  #pipe .main { display: flex; flex-direction: column; height: 900px; padding-bottom: 24px; }
+  .figs { display: flex; gap: 36px; margin-left: auto; margin-right: 12px; }
+  .figs .fig { font-size: 20px; }
+  .board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .lane { background: color-mix(in srgb, var(--c) 10%, var(--page)); border-radius: 16px; padding: 12px 10px 10px; display: flex; flex-direction: column; min-height: 0; }
+  .lane-head { padding: 2px 4px 12px; }
+  .lane-title { display: flex; align-items: center; gap: 8px; }
+  .lane-title .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .lane-title h3 { font-size: 15px; font-weight: 600; }
+  .lane .count { background: #fff; color: var(--ink); }
+  .lane .add { margin-left: auto; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--ink); background: rgba(255, 255, 255, 0.75); }
+  .lane-sum { margin-top: 10px; font-size: 15px; font-weight: 600; }
+  .lane-exp { font-size: 12px; color: var(--ink-muted); margin-top: 1px; }
+  .cards { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 12px; flex: none; }
+  .card h4 { font-size: 14px; font-weight: 600; line-height: 19px; }
+  .card .org { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 10px; }
+  .card .val { font-size: 14px; font-weight: 600; }
+  .card .prob { font-size: 12px; color: var(--ink-muted); }
+  .card .foot { margin-top: 8px; }
+  .card .cd { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+  .card .cd.late { color: var(--raspberry-strong); font-weight: 600; }
+  .card .foot .late-pill { margin-right: auto; }
+</style>
+</head>
+<body class="deck">
+  <header class="deck-head">
+    <h1>Mockup A: Work first</h1>
+    <p>The dashboard opens on the day's follow-ups, then the month against its target, then the charts. A white sidebar, as the spec describes. On the board, each stage's column is a lightly tinted lane.</p>
+  </header>
+  <p class="screen-label">Dashboard</p>
+  <section class="frame app" id="dash" aria-label="Dashboard"></section>
+  <p class="screen-label">Pipeline</p>
+  <section class="frame app" id="pipe" aria-label="Pipeline"></section>
+
+<script src="shared/data.js"></script>
+<script src="shared/kit.js"></script>
+<script>
+  const { usd, plural, initials, stage, icon, mark, NAV, column, openPipeline } = Kit;
+  const D = MOCK;
+  const open = openPipeline();
+
+  const shell = (active, main) => `
+    <aside class="side">
+      <div class="brand">${mark()}<span class="word">Accountable</span></div>
+      <nav aria-label="Sections">${NAV.map(([ic, name]) =>
+        `<a href="#" class="${name === active ? 'on' : ''}"${name === active ? ' aria-current="page"' : ''}>${icon(ic, 20)}<span>${name}</span></a>`).join('')}</nav>
+    </aside>
+    <main class="main">${main}</main>`;
+
+  const fuItem = (f, group) => `
+    <li class="fu">
+      <button class="check" aria-label="Mark done"></button>
+      <div>
+        <p class="fu-text">${f.text}</p>
+        <p class="fu-meta">${icon(f.type, 14)}<span class="rec"><a class="link" href="#">${f.record}</a>, ${f.org}</span><span class="due ${group}">${f.due}</span></p>
+      </div>
+    </li>`;
+  const fuGroup = (key, title) => `
+    <div class="fu-group">
+      <h4>${title}<span class="count ${key}">${D.followUps[key].length}</span></h4>
+      <ul>${D.followUps[key].map((f) => fuItem(f, key)).join('')}</ul>
+    </div>`;
+
+  const maxStage = Math.max(...open.byStage.map((c) => c.value));
+  const stageBars = open.byStage.map((c) => `
+    <li>
+      <div class="sb-top"><span class="dot" style="background:${c.stage.chart}"></span><span class="sb-name">${c.stage.name}</span><span class="sb-count">${plural(c.count, 'deal')}</span><span class="sb-val num">${usd(c.value)}</span></div>
+      <div class="sb-track" data-tip="<b>${c.stage.name}</b><br>${plural(c.count, 'open deal')}<br>Value <span class='num'>${usd(c.value)}</span><br>Expected <span class='num'>${usd(c.expected)}</span> at ${c.stage.prob}%">
+        <span style="width:${(c.value / maxStage) * 100}%;background:color-mix(in srgb, ${c.stage.chart} 32%, white)"></span>
+        <span style="width:${(c.expected / maxStage) * 100}%;background:${c.stage.chart}"></span>
+      </div>
+      <p class="sb-exp">Expected <span class="num">${usd(c.expected)}</span> at ${c.stage.prob}%</p>
+    </li>`).join('');
+
+  const funnelTop = D.funnel[0].value;
+  const funnel = D.funnel.map((f) => {
+    const s = stage(f.stage);
+    const share = f.value / funnelTop;
+    return `
+      <li data-tip="<b>Reached ${s.name}</b><br>${plural(f.count, 'deal')}, <span class='num'>${usd(f.value)}</span><br>${Math.round(share * 100)}% of the value that started at New">
+        <div class="fn-top"><b>${s.name}</b><span class="n">${plural(f.count, 'deal')}</span><span class="v num">${usd(f.value)}</span></div>
+        <div class="fn-bar"><span style="width:calc(${share * 100}% - 44px);background:${s.chart}"></span><em>${Math.round(share * 100)}%</em></div>
+      </li>`;
+  }).join('');
+
+  const recent = D.recent.map((r) => `
+    <li class="ra">
+      <span class="ra-ic ${r.type}">${icon(r.type, 16)}</span>
+      <div><p class="ra-text">${r.text}</p><p class="ra-meta">${r.record ? `<a class="link" href="#">${r.record}</a>, ` : ''}${r.org}</p></div>
+      <span class="ra-when">${r.when}</span>
+    </li>`).join('');
+
+  const tm = D.thisMonth;
+  const progress = Math.round((tm.rev / D.target) * 100);
+
+  document.getElementById('dash').innerHTML = shell('Dashboard', `
+    <div class="head"><div><h2>Dashboard</h2><p class="date">${D.todayLong}</p></div></div>
+    <div class="grid">
+      <section class="panel s12">
+        <div class="panel-head">
+          <div><h3>Follow-ups</h3><p class="sub">${D.followUps.overdue.length + D.followUps.today.length + D.followUps.upcoming.length} not done yet</p></div>
+        </div>
+        <div class="fu-cols">${fuGroup('overdue', 'Overdue')}${fuGroup('today', 'Due today')}${fuGroup('upcoming', 'Upcoming')}</div>
+      </section>
+
+      <section class="panel s4">
+        <div class="panel-head">
+          <div><h3>${D.monthName} so far</h3><p class="sub">Revenue won against the monthly target</p></div>
+          <button class="btn quiet small">${icon('pencil', 14)}Edit target</button>
+        </div>
+        <p class="big num">${usd(tm.rev)} <span class="unit">USD</span></p>
+        <p class="of">of the <span class="num">${usd(D.target)}</span> target</p>
+        <div class="meter" role="meter" aria-label="Progress toward the target" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><span style="width:${progress}%"></span></div>
+        <div class="meter-foot"><b class="num">${progress}%</b><span><span class="num">${usd(D.target - tm.rev)}</span> to go, ${tm.daysLeft} days left</span></div>
+        <dl class="mini">
+          <div><dt>Deals won this month</dt><dd class="num">${tm.won}</dd></div>
+          <div><dt>Months on target</dt><dd class="num">6 of 11</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel s8">
+        <div class="panel-head">
+          <div><h3>Revenue won by month</h3><p class="sub">The last 12 months</p></div>
+          <div class="legend"><span><i class="sw-line"></i>Revenue won</span><span><i class="sw-dash"></i>Monthly target</span><span><i class="sw-dot"></i>Met the target</span><span><i class="sw-dot miss"></i>Missed it</span></div>
+        </div>
+        <div id="a-line"></div>
+      </section>
+
+      <section class="panel s4">
+        <div class="panel-head"><div><h3>Open pipeline</h3><p class="sub">Value of the open deals at each stage</p></div></div>
+        <div class="pfigs">
+          <div><p class="lab">Open value</p><p class="fig num">${usd(open.value)} <span class="unit">USD</span></p><p class="sub">${plural(open.count, 'open deal')}</p></div>
+          <div><p class="lab">Expected revenue</p><p class="fig num">${usd(open.expected)} <span class="unit">USD</span></p><p class="sub">${Math.round((open.expected / open.value) * 100)}% of the open value</p></div>
+        </div>
+        <ul class="stage-bars">${stageBars}</ul>
+        <div class="key"><span><i class="sw" style="background:#118AB2"></i>Expected</span><span><i class="sw" style="background:color-mix(in srgb, #118AB2 32%, white)"></i>Rest of the value</span></div>
+      </section>
+
+      <section class="panel s4">
+        <div class="panel-head"><div><h3>Sales funnel</h3><p class="sub">Value of the deals open or closed in the last 12 months that reached each stage</p></div></div>
+        <ul class="fn">${funnel}</ul>
+        <p class="fn-lost"><i class="sw" style="background:#A9BCC2"></i>Lost <span>${plural(D.funnelLost.count, 'deal')}</span><span class="v num">${usd(D.funnelLost.value)}</span></p>
+      </section>
+
+      <section class="panel s4">
+        <div class="panel-head">
+          <div><h3>Deals won and lost</h3><p class="sub">By month, the last 12 months</p></div>
+          <div class="legend"><span><i class="sw" style="background:#073B4C"></i>Won</span><span><i class="sw" style="background:#A9BCC2"></i>Lost</span></div>
+        </div>
+        <div id="a-bars"></div>
+      </section>
+
+      <section class="panel s12">
+        <div class="panel-head"><div><h3>Recent activity</h3><p class="sub">The latest notes, calls, emails and stage changes</p></div></div>
+        <ul class="recent">${recent}</ul>
+      </section>
+    </div>`);
+
+  const lane = (id) => {
+    const c = column(id);
+    const s = c.stage;
+    const cards = c.deals.map((d) => `
+      <article class="card" tabindex="0">
+        <h4>${d.name}</h4>
+        <p class="org">${d.org}</p>
+        <div class="row"><span class="val num">${usd(d.value)}</span><span class="prob num">${s.prob}%</span></div>
+        <div class="row foot">${d.late ? '<span class="late-pill">Late</span>' : ''}<span class="cd ${d.late ? 'late' : ''}">${d.close}</span><span class="who" title="${d.who}">${initials(d.who)}</span></div>
+      </article>`).join('');
+    return `
+      <section class="lane" style="--c:${s.chart}" aria-label="${s.name}">
+        <header class="lane-head">
+          <div class="lane-title"><span class="dot"></span><h3>${s.name}</h3><span class="count">${c.count}</span><button class="add" aria-label="Add a deal at ${s.name}">${icon('plus', 16, 2.2)}</button></div>
+          <p class="lane-sum num">${usd(c.value)}</p>
+          <p class="lane-exp">${s.closed ? 'Closed in the last 30 days' : `Expected <span class="num">${usd(c.expected)}</span>`}</p>
+        </header>
+        <div class="cards">${cards}</div>
+      </section>`;
+  };
+
+  document.getElementById('pipe').innerHTML = shell('Pipeline', `
+    <div class="head">
+      <div><h2>Pipeline</h2></div>
+      <div class="figs">
+        <div><p class="lab">Open deals</p><p class="fig num">${open.count}</p></div>
+        <div><p class="lab">Open value</p><p class="fig num">${usd(open.value)} <span class="unit">USD</span></p></div>
+        <div><p class="lab">Expected revenue</p><p class="fig num">${usd(open.expected)} <span class="unit">USD</span></p></div>
+      </div>
+      <button class="btn primary">${icon('plus', 16, 2.2)}Add deal</button>
+    </div>
+    <div class="board">${D.stages.map((s) => lane(s.id)).join('')}</div>`);
+
+  const light = { line: '#037A5C', area: '#06D6A0', target: '#073B4C', grid: '#E6EDEF', axis: '#4A6B77', label: '#073B4C', surface: '#FFFFFF' };
+  Kit.lineChart(document.getElementById('a-line'), { height: 268, yMax: 120000, ticks: [0, 30000, 60000, 90000, 120000], colors: light });
+  Kit.wonLostBars(document.getElementById('a-bars'), { height: 246, pad: { l: 22, r: 4 }, barWidth: 7, colors: { won: '#073B4C', lost: '#A9BCC2', grid: '#E6EDEF', axis: '#4A6B77' } });
+  Kit.tooltips();
+</script>
+</body>
+</html>
