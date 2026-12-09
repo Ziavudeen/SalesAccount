@@ -1,0 +1,107 @@
+/* Accountable's brand, for Tailwind. Only these tokens exist: Tailwind's own
+   colors, fonts and shadows are switched off, so only brand values can be used.
+   See docs/spec.md, section 2.9. */
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-page: #f0f4f5;
+  --color-panel: #ffffff;
+  --color-ink: #073b4c; /* Midnight */
+  --color-ink-muted: #4a6b77;
+  --color-line: #dde6e9;
+  --color-sea-green: #06d6a0;
+  --color-sea-green-strong: #037a5c;
+  --color-sea-green-tint: #d9f8ef;
+  --color-marigold: #ffc145;
+  --color-marigold-strong: #8a5a00;
+  --color-marigold-tint: #fff5df;
+  --color-coral: #f78c6b;
+  --color-coral-strong: #b4471f;
+  --color-coral-tint: #feede8;
+  --color-cerulean: #118ab2;
+  --color-cerulean-strong: #0b6e8f;
+  --color-cerulean-tint: #dbeef4;
+  --color-raspberry: #ef476f;
+  --color-raspberry-strong: #d12a57;
+  --color-raspberry-tint: #fde6eb;
+  --color-sea-mist: #cdd8db;
+  --color-on-dark-muted: #a9bfc6;
+  --color-dark-grid: #22566a;
+  --color-coral-chart: #ee7752;
+  --color-lost-chart: #a9bcc2;
+  --color-won-tint: #e1e9ec;
+  --color-lost-tint: #e9eef0;
+  --color-check-edge: #8fa6ae;
+
+  /* Fonts, bundled with Fontsource */
+  --font-*: initial;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Radii: scoreboard 24, panels 16, column headers 14, cards 12, controls 10 */
+  --radius-score: 24px;
+  --radius-panel: 16px;
+  --radius-column: 14px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+
+  /* The one soft shadow, and the deeper one for a dragged card and tooltips */
+  --shadow-*: initial;
+  --shadow-panel: 0 1px 2px rgba(7, 59, 76, 0.04), 0 4px 16px rgba(7, 59, 76, 0.06);
+  --shadow-lift: 0 16px 36px rgba(7, 59, 76, 0.2), 0 3px 8px rgba(7, 59, 76, 0.1);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-pop-in: pop-in 180ms ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; scale: 0.98; }
+    to { opacity: 1; scale: 1; }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Every control shows a Cerulean ring when reached by keyboard. */
+  :focus-visible {
+    outline: 2px solid var(--color-cerulean);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* With "reduce motion" set, movement is cut to fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-name: fade-in !important;
+    transition-property: opacity, color, background-color !important;
+    scroll-behavior: auto !important;
+  }
+}
