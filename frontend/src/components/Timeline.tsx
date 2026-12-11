@@ -1,4 +1,3 @@
-import { Pencil, Trash2 } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { ActivityEntry, StageChangeEntry, TimelineEntry } from "@/api/types";
@@ -10,7 +9,8 @@ import { ActivityChip } from "./ActivityChip";
 import { refLink } from "./links";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
-import { Tip } from "./ui/tooltip";
+import { Icon } from "./ui/icon";
+import { tip } from "./ui/tooltip";
 
 type Props = {
   entries: TimelineEntry[];
@@ -123,22 +123,19 @@ function ActivityItem({
       </div>
       {/* Edit and Delete show on hover and on keyboard focus (spec 2.8), and always on touch screens. */}
       <div className="flex items-start gap-0.5 opacity-0 transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
-        <Tip label="Edit">
-          <Button variant="ghost" size="icon" aria-label={`Edit this ${activity.type}`} onClick={() => onEdit(activity)}>
-            <Pencil size={15} aria-hidden="true" />
-          </Button>
-        </Tip>
-        <Tip label="Delete">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={`Delete this ${activity.type}`}
-            onClick={() => onDelete(activity)}
-            className="hover:text-raspberry-strong"
-          >
-            <Trash2 size={15} aria-hidden="true" />
-          </Button>
-        </Tip>
+        <Button variant="ghost" size="icon" aria-label={`Edit this ${activity.type}`} onClick={() => onEdit(activity)} {...tip("Edit")}>
+          <Icon name="pencil" size={15} />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={`Delete this ${activity.type}`}
+          onClick={() => onDelete(activity)}
+          className="hover:text-raspberry-strong"
+          {...tip("Delete")}
+        >
+          <Icon name="trash" size={15} />
+        </Button>
       </div>
     </li>
   );

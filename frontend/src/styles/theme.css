@@ -95,6 +95,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A checked checkbox's Midnight tick: lucide's check, 14 px, 3 px wide. */
+@utility checkbox-tick {
+  &:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23073B4C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+  }
+}
+
 /* With "reduce motion" set, movement is cut to fades. */
 @media (prefers-reduced-motion: reduce) {
   *,

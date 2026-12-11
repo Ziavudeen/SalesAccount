@@ -14,6 +14,12 @@ export const columnId = (stage: Stage) => `column:${stage}`;
 /** A card's usual height, until it's measured. */
 export const CARD_HEIGHT = 108;
 const GAP = 10;
+/**
+ * The window's height less the headers above a column's cards and the margin
+ * below them: about the height of the cards' area, so the first draw already
+ * has its cards. The column is measured straight after.
+ */
+const AROUND_CARDS = 251;
 
 type Faded = { deal: Deal; index: number } | null;
 type Entry = { key: string | number; deal: Deal; faded: boolean };
@@ -80,7 +86,9 @@ function ColumnCards({ stage, deals, today, faded }: { stage: Stage; deals: Deal
     estimateSize: () => CARD_HEIGHT,
     getItemKey: (index) => entries[index].key,
     gap: GAP,
-    overscan: 4,
+    initialRect: { width: 0, height: Math.max(0, window.innerHeight - AROUND_CARDS) },
+    // Two cards beyond each end of the view: more made the board slower to open (PERF-1).
+    overscan: 2,
     paddingStart: 2,
     paddingEnd: 12,
   });

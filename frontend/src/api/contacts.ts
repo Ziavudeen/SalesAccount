@@ -1,11 +1,13 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { keys } from "./keys";
 import { refreshAfterChange } from "./refresh";
 import type { Contact, ContactDeleteImpact, ContactDetail, ContactInput, ContactSaved } from "./types";
 
+export const contactsQuery = queryOptions({ queryKey: keys.contactList, queryFn: () => api.get<Contact[]>("/contacts") });
+
 export function useContacts() {
-  return useQuery({ queryKey: keys.contactList, queryFn: () => api.get<Contact[]>("/contacts") });
+  return useQuery(contactsQuery);
 }
 
 export function useContact(id: number, enabled = true) {

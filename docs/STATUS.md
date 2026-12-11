@@ -102,6 +102,24 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
   - The line and bar charts use Recharts. The pipeline bar and the funnel are plain HTML, each part with a tooltip. Every chart has a tooltip with exact figures.
   - The target changes on the dashboard as soon as it's saved, and a follow-up marked done leaves the list at once and comes back if the save fails.
   - Tests: `features/dashboard/shape.test.ts`, `e2e/dashboard.spec.ts`.
+- **Build, phase 9, so far: `npm test` and speed.**
+  - `npm test` runs the backend, frontend and end-to-end tests and fails if any test fails. `AGENTS.md` says to run it before calling work finished.
+  - `e2e/speed.spec.ts` times each screen with the large set. Medians in ms, before and after this work, on this machine (a 2-core laptop, at the end of a full `npm test`, when it runs about a third slower than when cool):
+
+    | Action | Before | After |
+    | --- | --- | --- |
+    | Open the dashboard | 367 | 223 to 329, **over the limit** |
+    | Open organizations | 204 | 91 to 123 |
+    | Open contacts | 211 | 116 to 147 |
+    | Open deals | 270 | 140 to 153 |
+    | Open the pipeline | 294 | 146 to 203 |
+    | Search contacts | 152 | 80 to 88 |
+    | Sort deals | 158 | 87 to 95 |
+    | Move a card | 62 | 27 to 50 |
+
+  - What made the difference: each section's data is asked for as soon as its address opens; the table rows' icons and tooltips are much lighter (see the decisions below); the board's columns draw their first cards in their first frame; the charts skip Recharts' label measuring and one of its render passes.
+  - `e2e/timeline.spec.ts`: after deleting "Left a voicemail about the quote.", the test now checks for that entry only. On some days the sample data has its own "Left a voicemail about the renewal terms." on the same contact, and the test failed.
+  - `e2e/zz-look.spec.ts`, a profiling script with no checks, is removed.
 
 ## Decisions where the spec is silent
 
@@ -160,10 +178,18 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
 - The revenue chart labels its best month's figure, as the mockup does, and this month's figure with "so far" (above the point when the point is near the bottom). Its axis always reaches the target, so the target line shows.
 - A month's tooltip says "Beat the target by", "Missed the target by", or for this month "Still to go". The won and lost tooltip gives both counts. The pipeline bar's tooltips give each stage's deals and value or expected revenue, and the funnel's give what reached the step.
 - The charts don't animate, so figures change straight away (spec 2.9, Motion).
-- The follow-ups list shows every open follow-up, as DSH-7 says, which is 231 with the large set. An empty group says "Nothing overdue.", "Nothing due today." or "Nothing coming up.". Ticking one says "Follow-up marked done." with Undo.
+- The API sends every open follow-up, as DSH-7 says (231 with the large set), but each group on the dashboard shows its first 10, with "Show all 112" under a longer group and "Show fewer" to go back (PERF-1). The counts are always of all of them. An empty group says "Nothing overdue.", "Nothing due today." or "Nothing coming up.". Ticking one says "Follow-up marked done." with Undo.
 - In recent activity, an activity names its deal if it has one, otherwise its contact, then the organization. A stage change reads "Growth plan, 40 seats moved from Proposal to Negotiation", with the deal linked.
 - The dashboard's date line sits under the title, as in the mockup.
+- Icons repeated down a page (row actions, activity types, sort arrows, a card's calendar) are drawn once in an SVG sprite, and each copy is a `<use>` (`components/ui/icon.tsx`). Other icons stay Lucide components.
+- A tooltip with plain text is a `data-tip` attribute (`tip("Edit")`), shown by one listener in `TooltipProvider`, so a table row doesn't carry its own Radix tooltips. `Tip` stays for the rich tooltips on the pipeline bar and the funnel.
+- The checkbox is a native `<input type="checkbox">` in the brand's style, with the tick drawn in CSS (`checkbox-tick` in `theme.css`), in place of Radix's.
+- A section's data is fetched as soon as its address changes (`api/prefetch.ts`), before its screen draws. Each area's query is a `queryOptions` object, shared by its hook and the prefetch.
+- TanStack Query tells the screens about new data in a microtask rather than a timer (`main.tsx`), so a frame can't be drawn in between.
+- The line and bar charts take their size with Recharts' `responsive` prop rather than `ResponsiveContainer`, show every axis label (`interval={0}`), so Recharts doesn't measure them, and draw the labels as plain SVG text (`AxisTick.tsx`). Their props are stable, so they don't draw twice. They look the same as before (checked with screenshots).
+- A board column's list starts with the height the column will have (the window's height less 251 px), so the first frame already has its cards, and draws 2 cards past the visible ones rather than 4.
 
 ## Next
 
-- **Build, phase 9:** speed and finish: `speed.spec.ts` with the large set, screenshots against the mockup, every screen checked against the brand's rules, `npm test` twice, and a check that the user's database is unchanged.
+- **Open: the dashboard is over 200 ms**, so `npm test` fails on it. Its two Recharts charts take about 90 ms of the browser's time on the development server, in four render passes, and that alone leaves no room on this machine once it has warmed up. It measured 185 to 240 ms when cool and 223 to 329 ms at the end of `npm test`; a production build measured 169 ms. The student is choosing between drawing the charts a frame after the rest of the dashboard, a different limit for the dashboard, or running the app from a production build.
+- **Build, phase 9, the rest:** screenshots against the mockup, every screen checked against the brand's rules, `npm test` twice, and a check that the user's database is unchanged.

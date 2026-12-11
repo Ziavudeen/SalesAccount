@@ -15,9 +15,11 @@ import {
 import { createPortal } from "react-dom";
 
 // Tooltips are white panels with the shadow (spec 2.9). One tooltip at a time
-// is drawn for the whole app: each `Tip` only reports hover and focus. A
-// tooltip component per button cost about as much as the rest of a table's
-// rows put together with the large data set (PERF-1).
+// is drawn for the whole app. A tooltip component per button cost about as
+// much as the rest of a table's rows put together with the large data set
+// (PERF-1), so a plain-text tooltip is only an attribute, `{...tip("Edit")}`,
+// which the provider's listeners read. `Tip` is for tooltips with more than
+// text in them.
 
 type Side = "top" | "bottom";
 type Shown = { label: ReactNode; anchor: HTMLElement; side: Side };
@@ -65,6 +67,48 @@ export function TooltipProvider({ delayDuration = 300, children }: { delayDurati
       },
     };
   }, [delayDuration]);
+
+  // Plain-text tooltips: hover and focus on any element with `data-tip`.
+  useEffect(() => {
+    const anchorOf = (node: EventTarget | null) => (node instanceof Element ? node.closest<HTMLElement>("[data-tip]") : null);
+    const show = (anchor: HTMLElement, now: boolean) =>
+      tips.show(anchor.dataset.tip, anchor, anchor.dataset.tipSide === "bottom" ? "bottom" : "top", now);
+    const onOver = (event: globalThis.PointerEvent) => {
+      // A button that went away while its tooltip showed, such as a deleted row's.
+      if (target.current && !target.current.isConnected) tips.hide(target.current);
+      const anchor = anchorOf(event.target);
+      // Only on coming in from outside, like pointerenter.
+      if (anchor && event.pointerType !== "touch" && !anchor.contains(event.relatedTarget as Node | null)) show(anchor, false);
+    };
+    const onOut = (event: globalThis.PointerEvent) => {
+      const anchor = anchorOf(event.target);
+      if (anchor && !anchor.contains(event.relatedTarget as Node | null)) tips.hide(anchor);
+    };
+    const onDown = (event: globalThis.PointerEvent) => {
+      const anchor = anchorOf(event.target);
+      if (anchor) tips.hide(anchor);
+    };
+    const onFocusIn = (event: globalThis.FocusEvent) => {
+      const anchor = anchorOf(event.target);
+      if (anchor && focusVisible(anchor)) show(anchor, true);
+    };
+    const onFocusOut = (event: globalThis.FocusEvent) => {
+      const anchor = anchorOf(event.target);
+      if (anchor) tips.hide(anchor);
+    };
+    document.addEventListener("pointerover", onOver);
+    document.addEventListener("pointerout", onOut);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("pointerout", onOut);
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, [tips]);
 
   // While one is shown: it describes its button, and Escape or scrolling closes it.
   useEffect(() => {
@@ -129,8 +173,18 @@ function focusVisible(element: HTMLElement): boolean {
 }
 
 /**
- * A tooltip on one element: <Tip label="Edit"><Button …/></Tip>. It shows
- * after a short hover, or at once on keyboard focus, and not for touch.
+ * A plain-text tooltip, as props for the element it's on:
+ * <Button {...tip("Edit")} …/>. Like `Tip`, it shows after a short hover, or
+ * at once on keyboard focus, and not for touch.
+ */
+export function tip(label: string, side: Side = "top"): { "data-tip": string; "data-tip-side"?: Side } {
+  return side === "top" ? { "data-tip": label } : { "data-tip": label, "data-tip-side": side };
+}
+
+/**
+ * A tooltip with more than text in it, on one element:
+ * <Tip label={<b>…</b>}><span …/></Tip>. It shows after a short hover, or at
+ * once on keyboard focus, and not for touch.
  */
 export function Tip({ label, children, side = "top" }: { label: ReactNode; children: ReactNode; side?: Side }) {
   const tips = useContext(TipsContext);

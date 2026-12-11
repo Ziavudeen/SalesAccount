@@ -1,11 +1,13 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { keys } from "./keys";
 import { refreshAfterChange } from "./refresh";
 import type { Deal, DealDeleteImpact, DealInput } from "./types";
 
+export const dealsQuery = queryOptions({ queryKey: keys.dealList, queryFn: () => api.get<Deal[]>("/deals") });
+
 export function useDeals() {
-  return useQuery({ queryKey: keys.dealList, queryFn: () => api.get<Deal[]>("/deals") });
+  return useQuery(dealsQuery);
 }
 
 export function useDeal(id: number, enabled = true) {

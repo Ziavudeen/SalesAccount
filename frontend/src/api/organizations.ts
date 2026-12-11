@@ -1,11 +1,16 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { keys } from "./keys";
 import { refreshAfterChange } from "./refresh";
 import type { OrganizationDeleteImpact, OrganizationDetail, OrganizationInput, OrganizationListItem } from "./types";
 
+export const organizationsQuery = queryOptions({
+  queryKey: keys.organizationList,
+  queryFn: () => api.get<OrganizationListItem[]>("/organizations"),
+});
+
 export function useOrganizations() {
-  return useQuery({ queryKey: keys.organizationList, queryFn: () => api.get<OrganizationListItem[]>("/organizations") });
+  return useQuery(organizationsQuery);
 }
 
 export function useOrganization(id: number, enabled = true) {

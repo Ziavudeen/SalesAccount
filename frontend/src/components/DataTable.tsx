@@ -13,13 +13,14 @@ import {
   type RowData,
   type SortingState,
 } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { count, plural } from "@/lib/format";
 import { COMPARATORS, matchesSearch, sortValue, type SortKind, type SortValue } from "@/lib/sorting";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import { Icon } from "./ui/icon";
 import { Input } from "./ui/input";
 
 export const PAGE_SIZE = 50;
@@ -239,9 +240,9 @@ export function DataTable<T extends RowData>({ rows, columns, rowId, noun, defau
                           )}
                         >
                           {column.header}
-                          {sorted === "ascending" && <ArrowUp size={13} aria-hidden="true" />}
-                          {sorted === "descending" && <ArrowDown size={13} aria-hidden="true" />}
-                          {!sorted && <ArrowUp size={13} aria-hidden="true" className="opacity-0 transition-opacity group-hover:opacity-40" />}
+                          {sorted === "ascending" && <Icon name="arrow-up" size={13} />}
+                          {sorted === "descending" && <Icon name="arrow-down" size={13} />}
+                          {!sorted && <Icon name="arrow-up" size={13} className="opacity-0 transition-opacity group-hover:opacity-40" />}
                         </button>
                       </th>
                     );

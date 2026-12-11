@@ -121,7 +121,8 @@ test("an activity can be edited, and deleting it asks first and removes only tha
   await edited.getByRole("button", { name: "Delete this email" }).click();
   await alert.getByRole("button", { name: "Delete email" }).click();
   await expect(message(page, "Email deleted.")).toBeVisible();
-  await expect(entry(page, "Left a voicemail")).toHaveCount(0);
+  // The deleted entry exactly: on some days the sample data has its own "Left a voicemail about …" call.
+  await expect(edited).toHaveCount(0);
 
   const after = await api<Entry[]>(`/contacts/${contact.id}/timeline`);
   expect(after).toHaveLength(before - 1);

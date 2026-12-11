@@ -1,10 +1,10 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Calendar } from "lucide-react";
 import { createContext, memo, useContext, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import type { Deal } from "@/api/types";
 import { LateBadge } from "@/components/badges";
+import { Icon } from "@/components/ui/icon";
 import { isLate, type Day } from "@/lib/dates";
 import { initials, money, shortDate } from "@/lib/format";
 import { STAGE_COLORS } from "@/lib/stages";
@@ -50,7 +50,7 @@ export const DealCardBody = memo(function DealCardBody({ deal, today, lifted = f
       </div>
       <div className="mt-2.5 flex min-h-5 items-center gap-2">
         <span className={cn("num inline-flex items-center gap-1.5 text-[12px]", late ? "font-semibold text-raspberry-strong" : "text-ink-muted")}>
-          <Calendar size={13} aria-hidden="true" />
+          <Icon name="calendar" size={13} />
           {shortDate(deal.close_date, today)}
         </span>
         {late && <LateBadge className="ml-auto" />}
