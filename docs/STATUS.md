@@ -1,6 +1,6 @@
 # Status
 
-The build follows `docs/plan.md`, phase by phase. This file says how to install and run Accountable, what's done and what's next.
+`docs/spec.md` describes Accountable as it stands today. The MVP's intent and the plan it was built from, phase by phase, are in `docs/changes/mvp/`. This file says how to install and run Accountable, what's done and what's next.
 
 ## Install first
 
@@ -44,9 +44,9 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
 
 ## Done
 
-- **Plan:** `docs/intent.md`, after an interview with the student.
+- **Plan:** `docs/changes/mvp/intent.md`, after an interview with the student.
 - **Design:** `docs/spec.md`, the three mockups in `docs/mockups/`, and the choice of B: Scoreboard.
-- **Build, plan:** `docs/plan.md`: the files, 10 phases, 16 risks and the proof.
+- **Build, plan:** `docs/changes/mvp/plan.md`: the files, 10 phases, 16 risks and the proof.
 - **Build, phase 0: skeleton and `npm run dev`.**
   - Root `package.json` (npm workspaces with `frontend/`), `pyproject.toml` with `uv.lock` (Python 3.12, FastAPI, Uvicorn, SQLAlchemy 2.1, Pydantic 2; pytest and httpx2 for tests).
   - `backend/main.py` with `create_app()`.
@@ -134,8 +134,17 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
   - A card's height before it's measured is 127 px, what most cards are now, rather than 108. With the old figure every column drew, measured and drew again. The board now draws 42 cards at 1,440 by 900, rather than 48.
   - `e2e/dashboard.spec.ts` expects "$34,000 USD", with the space.
   - `npm test` after these fixes: one run passed; the next failed only on opening the board, at 206 ms, on the same code, while the whole machine was slow (the backend tests took 20 s rather than 12). The board is ready in 108 to 119 ms when the machine is settled.
+- **Harness: the docs reorganized for future changes.** No code changed.
+  - `docs/intent.md` and `docs/plan.md` moved, unchanged, to `docs/changes/mvp/`. Each later change gets its own `docs/changes/<branch name>/` with its `intent.md` and `plan.md`.
+  - `docs/spec.md` rewritten to describe the whole product as it stands today, and to be the authority on it. It now holds the problem statement and the list of what's not in Accountable yet. The concerns are settled decisions, still numbered as the code cites them ("Concern 2"). The spec's smaller decisions, the decisions below, the phase 9 fixes and the lasting points from the plan's risks are folded into the requirements and design. New: 1.14 Quality (QA-1 to QA-3, from the intent's success criteria) and 2.14 Design reference. The success-criteria table, which mapped the intent, is gone. Every requirement id and section number the code cites is unchanged.
+  - Corrected to match the code: the message after reopening a deal (Concern 3), the files in 2.2, the libraries in 2.3, refreshing after a change (2.7) and the tests in 2.13.
+  - `AGENTS.md` says to read `docs/spec.md` first, and to read only the current branch's change folder.
+  - `docs/REVIEW.md` created (it wasn't in the repo), from the policy in `course/instructions/week1day3.md`, with a pass that flags code `docs/spec.md` doesn't describe, and "Matches spec.md and plan.md" pointing to the change's own plan.
+  - Three code comments still cite the MVP plan's risks (Risk 6, 9 and 11), now in `docs/changes/mvp/plan.md`. The spec describes each point itself (2.7 Days, 2.11, 2.13).
 
-## Decisions where the spec is silent
+## Decisions made during the build
+
+These are all in `docs/spec.md` now, which is the authority. This list records when they were made.
 
 - Starlette now warns that its TestClient wants `httpx2` rather than `httpx`, so the dev group uses `httpx2`.
 - The end-to-end runner has two projects, `app` and `speed`, so `speed.spec.ts` always runs last.
