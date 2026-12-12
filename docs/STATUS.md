@@ -141,6 +141,11 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
   - `AGENTS.md` says to read `docs/spec.md` first, and to read only the current branch's change folder.
   - `docs/REVIEW.md` created (it wasn't in the repo), from the policy in `course/instructions/week1day3.md`, with a pass that flags code `docs/spec.md` doesn't describe, and "Matches spec.md and plan.md" pointing to the change's own plan.
   - Three code comments still cite the MVP plan's risks (Risk 6, 9 and 11), now in `docs/changes/mvp/plan.md`. The spec describes each point itself (2.7 Days, 2.11, 2.13).
+- **Harness: coding standards.** `docs/STANDARDS.md` (the student's) reviewed against the repo and filled in. No code changed.
+  - Corrected for this repo: Python 3.12 as pinned, `backend/` rather than `src/`, tests in `backend/tests/test_<area>.py`, and tests on a real temporary database rather than mocks (the delete rules live in the database).
+  - Added: general rules (scope, libraries first, no dead code, `.env`, made-up data), the backend's layers, database, money, dates and errors, a TypeScript and React section, spec references in comments, and testing rules for the frontend and end-to-end tests.
+  - The gates are what runs today: the frontend type check and `npm test`. Ruff and mypy aren't installed yet, so their commands join the gates once they are.
+  - `AGENTS.md` points to `docs/STANDARDS.md`, and `docs/REVIEW.md` has a pass that checks changes against it.
 
 ## Decisions made during the build
 
