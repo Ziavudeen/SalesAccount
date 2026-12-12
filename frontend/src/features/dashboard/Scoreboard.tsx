@@ -55,8 +55,8 @@ export function Scoreboard({ title, month, points }: { title: string; month: Thi
           <TargetRing progress={month.progress} />
           <div className="min-w-0">
             <p className="num text-[36px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
-              {money(month.revenue)}
-              <span className="ml-1.5 font-sans text-[13px] font-semibold tracking-normal text-on-dark-muted">USD</span>
+              {money(month.revenue)}{" "}
+              <span className="font-sans text-[13px] font-semibold tracking-normal text-on-dark-muted">USD</span>
             </p>
             <p className="mt-2 text-[14px] text-sea-mist">
               of the <span className="num">{money(month.target)}</span> monthly target

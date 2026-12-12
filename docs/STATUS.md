@@ -103,23 +103,37 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
   - The target changes on the dashboard as soon as it's saved, and a follow-up marked done leaves the list at once and comes back if the save fails.
   - Tests: `features/dashboard/shape.test.ts`, `e2e/dashboard.spec.ts`.
 - **Build, phase 9, so far: `npm test` and speed.**
-  - `npm test` runs the backend, frontend and end-to-end tests and fails if any test fails. `AGENTS.md` says to run it before calling work finished.
-  - `e2e/speed.spec.ts` times each screen with the large set. Medians in ms, before and after this work, on this machine (a 2-core laptop, at the end of a full `npm test`, when it runs about a third slower than when cool):
+  - `npm test` runs the backend, frontend and end-to-end tests and fails if any test fails. `AGENTS.md` says to run it before calling work finished. It passed twice in a row on December 11: 202 backend, 137 frontend and 60 end-to-end tests.
+  - `e2e/speed.spec.ts` times each screen with the large set. Medians in ms, before this work and in those two runs, on this machine (a 2-core laptop, at the end of a full `npm test`, when it runs about a third slower than when cool):
 
     | Action | Before | After |
     | --- | --- | --- |
-    | Open the dashboard | 367 | 223 to 329, **over the limit** |
-    | Open organizations | 204 | 91 to 123 |
-    | Open contacts | 211 | 116 to 147 |
-    | Open deals | 270 | 140 to 153 |
-    | Open the pipeline | 294 | 146 to 203 |
-    | Search contacts | 152 | 80 to 88 |
-    | Sort deals | 158 | 87 to 95 |
-    | Move a card | 62 | 27 to 50 |
+    | Open the dashboard | 367 | 139, 109 |
+    | Open organizations | 204 | 118, 85 |
+    | Open contacts | 211 | 170, 188 |
+    | Open deals | 270 | 131, 153 |
+    | Open the pipeline | 294 | 121, 162 |
+    | Search contacts | 152 | 81, 90 |
+    | Sort deals | 158 | 114, 98 |
+    | Move a card | 62 | 57, 47 |
 
-  - What made the difference: each section's data is asked for as soon as its address opens; the table rows' icons and tooltips are much lighter (see the decisions below); the board's columns draw their first cards in their first frame; the charts skip Recharts' label measuring and one of its render passes.
+  - What made the difference: each section's data is asked for as soon as its address opens; the table rows' icons and tooltips are much lighter (see the decisions below); the board's columns draw their first cards in their first frame; the charts skip Recharts' label measuring and one of its render passes; and the dashboard's two charts are drawn in the frame after its figures and lists.
+  - PERF-1 in `docs/spec.md` now says the dashboard's charts come in the frame after the rest. Recharts needs about 90 ms for them on the development server, which left no room under 200 ms on this machine. The charts themselves show about 210 to 310 ms after the click when the machine is cool.
   - `e2e/timeline.spec.ts`: after deleting "Left a voicemail about the quote.", the test now checks for that entry only. On some days the sample data has its own "Left a voicemail about the renewal terms." on the same contact, and the test failed.
   - `e2e/zz-look.spec.ts`, a profiling script with no checks, is removed.
+- **Build, phase 9: the mockup comparison.** The dashboard and the board, screenshotted with Playwright at 1,440 by 900 beside `docs/mockups/b-scoreboard.html`, and what differed by accident fixed:
+  - `theme.css` set 14 px on `html` as well as `body`, so every Tailwind size in rem (padding, gaps, buttons, inputs, the rail) was 12.5% smaller than written: `px-6` gave 21 px rather than the mockup's 24. Only `body` is 14 px now, and the dashboard's panels sit within 1 px of the mockup's.
+  - Chart axis labels are JetBrains Mono at 11 px, as in the mockup, and so is the target's amount beside its line.
+  - "USD" after a headline figure is a space of the figure's size away, as in the mockup, rather than 6 px.
+  - The figure panels' figures have the mockup's 42 px line, so a plain count sits like an amount.
+  - This month's "so far" label sat under its point even when the point was above the target, across the target line and its label. It now goes on the side away from the target line (the mockup's data never showed the case).
+  - Links to related records are medium weight, as the mockup's are. A stage change in recent activity has its deal's name in the sentence's weight.
+  - The board's columns had Windows' 15 px scrollbars inside them, so their cards were narrower than their headers and names wrapped. The scrollbar is 6 px now and sits in the gap beside the column.
+  - The board ends 24 px above the window's bottom, and "Add deal" lines up with the bottom of the figures beside it, 24 px from them, as in the mockup.
+  - The other screens (tables, record pages, forms) were checked at the new size: their controls are now the mockup's 40 px.
+  - A card's height before it's measured is 127 px, what most cards are now, rather than 108. With the old figure every column drew, measured and drew again. The board now draws 42 cards at 1,440 by 900, rather than 48.
+  - `e2e/dashboard.spec.ts` expects "$34,000 USD", with the space.
+  - `npm test` after these fixes: one run passed; the next failed only on opening the board, at 206 ms, on the same code, while the whole machine was slow (the backend tests took 20 s rather than 12). The board is ready in 108 to 119 ms when the machine is settled.
 
 ## Decisions where the spec is silent
 
@@ -175,7 +189,7 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
 - `@tanstack/react-virtual` is added to the frontend for the board's columns (spec 2.11).
 - The ring fills once the target is met, and the percentage goes past 100%. "Still to go" shows until the target is passed, then "Target beaten by". A month exactly on the target counts as met.
 - Edit target is a dialog with one field, "Monthly target (USD)", from $1 to $1,000,000,000. Saving says "Monthly target set to $80,000."; saving it unchanged closes without a message.
-- The revenue chart labels its best month's figure, as the mockup does, and this month's figure with "so far" (above the point when the point is near the bottom). Its axis always reaches the target, so the target line shows.
+- The revenue chart labels its best month's figure, as the mockup does, and this month's figure with "so far", on the side of its point away from the target line unless that side has no room. Its axis always reaches the target, so the target line shows.
 - A month's tooltip says "Beat the target by", "Missed the target by", or for this month "Still to go". The won and lost tooltip gives both counts. The pipeline bar's tooltips give each stage's deals and value or expected revenue, and the funnel's give what reached the step.
 - The charts don't animate, so figures change straight away (spec 2.9, Motion).
 - The API sends every open follow-up, as DSH-7 says (231 with the large set), but each group on the dashboard shows its first 10, with "Show all 112" under a longer group and "Show fewer" to go back (PERF-1). The counts are always of all of them. An empty group says "Nothing overdue.", "Nothing due today." or "Nothing coming up.". Ticking one says "Follow-up marked done." with Undo.
@@ -187,9 +201,10 @@ The suites can also run one at a time: `npm run test:backend`, `npm run test:fro
 - A section's data is fetched as soon as its address changes (`api/prefetch.ts`), before its screen draws. Each area's query is a `queryOptions` object, shared by its hook and the prefetch.
 - TanStack Query tells the screens about new data in a microtask rather than a timer (`main.tsx`), so a frame can't be drawn in between.
 - The line and bar charts take their size with Recharts' `responsive` prop rather than `ResponsiveContainer`, show every axis label (`interval={0}`), so Recharts doesn't measure them, and draw the labels as plain SVG text (`AxisTick.tsx`). Their props are stable, so they don't draw twice. They look the same as before (checked with screenshots).
-- A board column's list starts with the height the column will have (the window's height less 251 px), so the first frame already has its cards, and draws 2 cards past the visible ones rather than 4.
+- The dashboard's two charts are drawn in the frame after the rest of the dashboard (`NextFrame.tsx`), with an empty box of their height until then, so nothing moves (PERF-1).
+- A board column's list starts with the height the column will have (the window's height less 251 px, measured at 1,440 by 900), so the first frame already has its cards, and draws 2 cards past the visible ones rather than 4.
 
 ## Next
 
-- **Open: the dashboard is over 200 ms**, so `npm test` fails on it. Its two Recharts charts take about 90 ms of the browser's time on the development server, in four render passes, and that alone leaves no room on this machine once it has warmed up. It measured 185 to 240 ms when cool and 223 to 329 ms at the end of `npm test`; a production build measured 169 ms. The student is choosing between drawing the charts a frame after the rest of the dashboard, a different limit for the dashboard, or running the app from a production build.
-- **Build, phase 9, the rest:** screenshots against the mockup, every screen checked against the brand's rules, `npm test` twice, and a check that the user's database is unchanged.
+- **Watch: opening contacts and the board** have the least room under the 200 ms limit on this machine. Each has gone over on a slow run (the board at 202 and 206 ms) and passed on other runs.
+- **Build, phase 9, the rest:** every screen checked against the brand's rules, and a check that the user's database is unchanged.

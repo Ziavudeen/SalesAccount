@@ -19,7 +19,7 @@ export function StatTile({
       <h2 id={labelId} className="text-[13px] font-medium text-ink-muted">
         {label}
       </h2>
-      <div className="num mt-1.5 text-[30px] leading-9 font-semibold tracking-[-0.02em] whitespace-nowrap">{value}</div>
+      <div className="num mt-1.5 text-[30px] leading-[42px] font-semibold tracking-[-0.02em] whitespace-nowrap">{value}</div>
       {sub && <p className="mt-1 text-[13px] text-ink-muted">{sub}</p>}
     </section>
   );

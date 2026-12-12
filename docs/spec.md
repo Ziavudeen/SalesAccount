@@ -235,7 +235,7 @@ Every record also keeps when it was created and when it last changed.
 
 ### 1.13 Speed
 
-- **PERF-1** With the large data set loaded, on a typical laptop: each screen shows its data within about 200 ms of opening it; search results update within 200 ms of typing; a sort takes under 200 ms; and a pipeline move updates the card and the figures within 200 ms.
+- **PERF-1** With the large data set loaded, on a typical laptop: each screen shows its data within about 200 ms of opening it; search results update within 200 ms of typing; a sort takes under 200 ms; and a pipeline move updates the card and the figures within 200 ms. On the dashboard, this is its figures and lists: its two charts are drawn in the frame after them, as Recharts needs about 90 ms more for them on the development server (changed during phase 9).
 - **PERF-2** With the large data set, every API request is answered in under 100 ms, which leaves the browser the rest of the 200 ms.
 
 ### 1.14 Not in the MVP

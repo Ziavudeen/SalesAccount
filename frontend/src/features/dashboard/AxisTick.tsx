@@ -10,7 +10,7 @@ import type { BaseTickContentProps } from "recharts";
 export function axisTick(fill: string) {
   return function AxisTick({ x, y, payload, index, textAnchor, verticalAnchor, tickFormatter, className }: BaseTickContentProps) {
     return (
-      <text x={x} y={y} dy={verticalAnchor === "middle" ? "0.355em" : "0.71em"} textAnchor={textAnchor} fill={fill} fontSize={12} className={className}>
+      <text x={x} y={y} dy={verticalAnchor === "middle" ? "0.355em" : "0.71em"} textAnchor={textAnchor} fill={fill} fontFamily="var(--font-mono)" fontSize={11} className={className}>
         {tickFormatter ? tickFormatter(payload.value, index) : String(payload.value)}
       </text>
     );

@@ -26,7 +26,7 @@ export const BoardHeader = memo(function BoardHeader({ figures, onAdd }: { figur
             <Chip label="Open value (USD)" value={money(figures.value)} />
             <Chip label="Expected revenue (USD)" value={money(figures.expected)} />
           </dl>
-          <Button onClick={onAdd} className="ml-1.5">
+          <Button onClick={onAdd} className="ml-3.5 self-end">
             <Plus size={16} strokeWidth={2.2} aria-hidden="true" />
             Add deal
           </Button>

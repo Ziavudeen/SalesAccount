@@ -84,6 +84,8 @@ function report(what: string, times: number[]): number {
   return middle;
 }
 
+// The dashboard counts as shown with its figures and lists; its two charts are
+// drawn in the frame after (PERF-1).
 const SCREENS = [
   { link: "Dashboard", path: "/", present: "section[aria-labelledby='recent-activity'] li" },
   { link: "Organizations", path: "/organizations", present: "main table tbody tr" },

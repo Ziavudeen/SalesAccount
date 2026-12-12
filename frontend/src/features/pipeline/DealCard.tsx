@@ -60,7 +60,7 @@ export const DealCardBody = memo(function DealCardBody({ deal, today, lifted = f
 });
 
 /** The height of the card being dragged, for the "Drop here" gap that takes its place. */
-export const GapHeight = createContext(108);
+export const GapHeight = createContext(127);
 
 /**
  * A card in its column: dragged with the pointer or the keyboard (BRD-3,

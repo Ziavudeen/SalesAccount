@@ -73,9 +73,14 @@
     background: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 14px;
     line-height: 1.4;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Text is 14 px. The root keeps the browser's 16 px, so Tailwind's spacing
+     steps are the mockup's pixels: px-6 is 24 px. */
+  body {
+    font-size: 14px;
   }
 
   /* Every control shows a Cerulean ring when reached by keyboard. */
@@ -96,6 +101,30 @@
 }
 
 /* A checked checkbox's Midnight tick: lucide's check, 14 px, 3 px wide. */
+/* A board column's scrollbar: 6 px and quiet, so it fits in the gap between
+   columns (spec 2.8). Firefox, which has no ::-webkit-scrollbar, gets its thin one. */
+@utility column-scroll {
+  /* The scrollbar's room is kept when a column doesn't scroll, so every card is as wide as its column. */
+  scrollbar-gutter: stable;
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--color-ink-muted) 30%, transparent);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-ink-muted) 55%, transparent);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ink-muted) 30%, transparent) transparent;
+  }
+}
+
 @utility checkbox-tick {
   &:checked {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23073B4C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");

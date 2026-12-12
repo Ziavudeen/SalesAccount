@@ -99,7 +99,7 @@ test("this month's figures and the open pipeline by stage match the API (DSH-2, 
   await page.goto("/");
 
   await expect(scoreboard(page).getByRole("heading", { name: `Revenue won in ${monthLong(data.today)}` })).toBeVisible();
-  await expect(scoreboard(page)).toContainText(`${money(month.revenue_won)}USD`);
+  await expect(scoreboard(page)).toContainText(`${money(month.revenue_won)} USD`);
   await expect(scoreboard(page)).toContainText(`${percentOf(month.revenue_won, data.monthly_target)}of target`);
   await expect(scoreboard(page)).toContainText(`of the ${money(data.monthly_target)} monthly target`);
   // The sample data's month is short of the target (SMP-3).
@@ -108,9 +108,9 @@ test("this month's figures and the open pipeline by stage match the API (DSH-2, 
 
   await expect(stat(page, "Deals won this month")).toContainText(String(month.deals_won));
   await expect(stat(page, "Deals won this month")).toContainText(`Worth ${money(month.revenue_won)} USD`);
-  await expect(stat(page, "Open pipeline")).toContainText(`${money(data.open_pipeline.value)}USD`);
+  await expect(stat(page, "Open pipeline")).toContainText(`${money(data.open_pipeline.value)} USD`);
   await expect(stat(page, "Open pipeline")).toContainText(`${data.open_pipeline.deal_count} open deals`);
-  await expect(stat(page, "Expected revenue")).toContainText(`${money(data.open_pipeline.expected_value)}USD`);
+  await expect(stat(page, "Expected revenue")).toContainText(`${money(data.open_pipeline.expected_value)} USD`);
 
   const keys = panel(page, "Open pipeline by stage").getByRole("listitem");
   await expect(keys).toHaveCount(4);
@@ -179,7 +179,7 @@ test("winning a deal on the board raises this month's revenue and deals won (DSH
 
   await page.getByRole("link", { name: "Dashboard" }).click();
   const revenue = before.revenue_won + deal.value;
-  await expect(scoreboard(page)).toContainText(`${money(revenue)}USD`);
+  await expect(scoreboard(page)).toContainText(`${money(revenue)} USD`);
   await expect(stat(page, "Deals won this month")).toContainText(`${before.deals_won + 1}Worth ${money(revenue)} USD`);
 });
 

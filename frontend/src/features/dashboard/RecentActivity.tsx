@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import type { TimelineEntry } from "@/api/types";
 import { ActivityChip } from "@/components/ActivityChip";
 import { EmptyState } from "@/components/EmptyState";
-import { nameLink } from "@/components/links";
 import { Panel, PanelHeader } from "@/components/Panel";
 import { relativeTime } from "@/lib/format";
 import { STAGE_NAMES } from "@/lib/stages";
@@ -25,8 +24,9 @@ export function RecentActivity({ entries }: { entries: TimelineEntry[] }) {
                 {entry.kind === "activity" ? (
                   <p className="line-clamp-2 leading-5 break-words">{entry.description}</p>
                 ) : (
+                  // The deal's name in the sentence's weight, as in the mockup, linked.
                   <p className="leading-5">
-                    <Link to={`/deals/${entry.deal.id}`} className={nameLink}>
+                    <Link to={`/deals/${entry.deal.id}`} className="underline-offset-2 hover:text-cerulean-strong hover:underline">
                       {entry.deal.name}
                     </Link>{" "}
                     moved from {STAGE_NAMES[entry.from_stage]} to {STAGE_NAMES[entry.to_stage]}

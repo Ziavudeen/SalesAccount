@@ -5,6 +5,7 @@ import { plural } from "@/lib/format";
 import { STAGE_COLORS } from "@/lib/stages";
 import { axisTick } from "./AxisTick";
 import { ChartTip } from "./ChartTip";
+import { NextFrame } from "./NextFrame";
 import { countTicks, monthTitle, type MonthPoint } from "./shape";
 
 const WON = STAGE_COLORS.won.chart;
@@ -58,15 +59,17 @@ export function WonLostChart({ points }: { points: MonthPoint[] }) {
         }
       />
       <figure aria-label="Deals won and lost by month for the last 12 months" className="h-[250px]">
-        <BarChart responsive style={SIZE} data={points} margin={MARGIN} barGap={2} barCategoryGap="30%">
-          <CartesianGrid vertical={false} stroke={GRID} />
-          {/* Every month and every tick always fit, so interval 0 skips measuring their labels. */}
-          <XAxis dataKey="short" interval={0} tick={TICK} axisLine={false} tickLine={false} tickMargin={10} />
-          <YAxis ticks={ticks} interval={0} domain={domain} allowDecimals={false} tick={TICK} axisLine={false} tickLine={false} width={32} />
-          <Bar dataKey="won" name="Won" fill={WON} barSize={10} radius={RADIUS} isAnimationActive={false} />
-          <Bar dataKey="lost" name="Lost" fill={LOST} barSize={10} radius={RADIUS} isAnimationActive={false} />
-          <Tooltip cursor={CURSOR} isAnimationActive={false} content={WonLostTip} />
-        </BarChart>
+        <NextFrame height={250}>
+          <BarChart responsive style={SIZE} data={points} margin={MARGIN} barGap={2} barCategoryGap="30%">
+            <CartesianGrid vertical={false} stroke={GRID} />
+            {/* Every month and every tick always fit, so interval 0 skips measuring their labels. */}
+            <XAxis dataKey="short" interval={0} tick={TICK} axisLine={false} tickLine={false} tickMargin={10} />
+            <YAxis ticks={ticks} interval={0} domain={domain} allowDecimals={false} tick={TICK} axisLine={false} tickLine={false} width={32} />
+            <Bar dataKey="won" name="Won" fill={WON} barSize={10} radius={RADIUS} isAnimationActive={false} />
+            <Bar dataKey="lost" name="Lost" fill={LOST} barSize={10} radius={RADIUS} isAnimationActive={false} />
+            <Tooltip cursor={CURSOR} isAnimationActive={false} content={WonLostTip} />
+          </BarChart>
+        </NextFrame>
       </figure>
     </Panel>
   );

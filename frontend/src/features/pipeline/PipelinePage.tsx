@@ -39,8 +39,9 @@ export function PipelinePage() {
   const today = todayDay();
 
   return (
-    // The board fits the window: the page's height less the main area's padding.
-    <div className="flex h-[calc(100dvh-68px)] min-h-[560px] flex-col">
+    // The board fits the window, 24 px from its bottom as in the mockup: the main
+    // area's 40 px bottom padding is pulled in by 16 px here.
+    <div className="-mb-4 flex h-[calc(100dvh-52px)] min-h-[560px] flex-col">
       {pipeline.isPending ? (
         <BoardPlaceholder />
       ) : pipeline.isError ? (
@@ -69,8 +70,8 @@ function BoardPlaceholder() {
         {STAGES.map((stage) => (
           <div key={stage} className="flex flex-col gap-2.5">
             <Skeleton className="h-[104px] rounded-column" />
-            <Skeleton className="h-[108px] rounded-card" />
-            <Skeleton className="h-[108px] rounded-card" />
+            <Skeleton className="h-[127px] rounded-card" />
+            <Skeleton className="h-[127px] rounded-card" />
           </div>
         ))}
       </div>
@@ -161,7 +162,7 @@ function PipelineBoard({ board, today, onAdd }: { board: Board; today: Day; onAd
     const from = stageOf(id, shownItems);
     if (!from) return;
     setItems(shownItems);
-    setDrag({ id, from, fromIndex: shownItems[from].indexOf(id), height: active.rect.current.initial?.height ?? 108 });
+    setDrag({ id, from, fromIndex: shownItems[from].indexOf(id), height: active.rect.current.initial?.height ?? CARD_HEIGHT });
   }
 
   /** Over another column, the card moves into it, above or below the card it's over. */
@@ -243,7 +244,7 @@ function PipelineBoard({ board, today, onAdd }: { board: Board; today: Day; onAd
       >
         {/* Six columns of at least 200 px; on a narrow screen the board scrolls sideways. */}
         <GapHeight value={drag?.height ?? CARD_HEIGHT}>
-        <div className="-mx-1.5 min-h-0 flex-1 overflow-x-auto px-1.5">
+        <div className="-mr-2.5 -ml-1.5 min-h-0 flex-1 overflow-x-auto pr-2.5 pl-1.5">
           <div className="grid h-full grid-cols-[repeat(6,minmax(200px,1fr))] gap-3.5">
             {STAGES.map((stage) => {
               const stageFigures = columnFigures[stage];

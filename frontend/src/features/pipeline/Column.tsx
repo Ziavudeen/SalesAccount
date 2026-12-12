@@ -11,8 +11,8 @@ import { DealCardBody, SortableDealCard } from "./DealCard";
 
 export const columnId = (stage: Stage) => `column:${stage}`;
 
-/** A card's usual height, until it's measured. */
-export const CARD_HEIGHT = 108;
+/** A card's usual height, until it's measured: four lines, the name on one. */
+export const CARD_HEIGHT = 127;
 const GAP = 10;
 /**
  * The window's height less the headers above a column's cards and the margin
@@ -95,7 +95,8 @@ function ColumnCards({ stage, deals, today, faded }: { stage: Stage; deals: Deal
 
   return (
     <SortableContext id={stage} items={ids} strategy={verticalListSortingStrategy}>
-      <div ref={setScroller} className="-mx-1.5 min-h-0 flex-1 overflow-y-auto px-1.5">
+      {/* 4 px each side for a card's focus ring; the thin scrollbar sits in the gap beside the column, so cards keep its width. */}
+      <div ref={setScroller} className="column-scroll -mr-2.5 -ml-1 min-h-0 flex-1 overflow-y-auto px-1">
         <ol aria-label={`${STAGE_NAMES[stage]} deals`} className="relative" style={{ height: virtualizer.getTotalSize() }}>
           {virtualizer.getVirtualItems().map((item) => {
             const entry = entries[item.index];
